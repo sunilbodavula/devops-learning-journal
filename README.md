@@ -406,3 +406,28 @@ SELECT current_database(), current_user;
 In a real-world application, a Node.js or Spring Boot backend container can connect to a PostgreSQL container using its container name and internal database port (`5432`).
 
 **Status:** Completed and tested successfully.
+
+### Day 12 – Dockerizing a Node.js API
+
+**Topics Covered:**
+- Building a Docker image for a Node.js API.
+- Running the API in a Docker container.
+- Passing database configuration through environment variables.
+- Connecting the API container to PostgreSQL over a custom Docker network.
+- Publishing the API port to the host machine.
+
+**Hands-on Practice:**
+- Created a Node.js API using the built-in HTTP module and the `pg` package.
+- Added `/health` and `/db` endpoints.
+- Created a Dockerfile and built the `day12-node-api` image.
+- Ran the API as `day12-api` on `day11-network`.
+- Fixed a JavaScript syntax error caused by declaring `pool` more than once.
+- Rebuilt the image and confirmed the API started successfully.
+
+**Key Learnings:**
+- A containerized Node.js application can connect to PostgreSQL using the database container's name on a shared Docker network.
+- Environment variables can provide database connection settings to the container.
+- The API listens on `0.0.0.0` inside the container so its port can be published.
+- Rebuild the image after changing source code that is copied into the image.
+
+**Status:** API container starts successfully.
